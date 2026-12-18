@@ -1,5 +1,82 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=demo.html"><title>Capricornio Plus</title><link rel="canonical" href="demo.html"></head>
-<body><p>Abriendo Capricornio Plus… <a href="demo.html">Entrar a la plataforma de demostración</a>.</p><script>window.location.replace("demo.html");</script></body>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capricornio · Tecnología para todos</title>
+<meta name="description" content="Aprende tecnología gratis en español con Nana. Ocho rutas de práctica, retos con pistas y recursos abiertos para estudiar a tu ritmo.">
+<link rel="icon" href="img/logo.webp">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#372117;--rust:#9c461e;--line:#e3d5be;--paper:#fffaf0}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 system-ui,sans-serif}
+header,footer{border-block:1px solid var(--line)}
+.wrap{width:min(1110px,90%);margin:auto}
+nav,.row,.actions,.brand{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+nav,.row{justify-content:space-between}
+nav{padding:17px 0;font-size:14px;font-weight:600}
+.brand{gap:10px;font: bold 22px Georgia;letter-spacing:-.6px}
+img{mix-blend-mode:multiply}
+a{color:inherit;text-underline-offset:4px}
+nav a,.btn,.card{text-decoration:none}
+a:hover{color:var(--rust);text-decoration:underline}
+.btn,button{display:inline-flex;align-items:center;justify-content:center;gap:18px;font:600 15px system-ui;color:white;background:var(--ink);border:1px solid var(--ink);border-radius:12px;padding:14px 21px;cursor:pointer}
+.btn:hover,button:hover{background:#844021;color:white;text-decoration:none}
+.soft{color:var(--ink);background:transparent;border-color:#bbab92}
+nav .btn{font-size:14px;padding:10px 16px}
+.hero{display:grid;grid-template-columns:1.22fr 1fr;align-items:center;padding:55px 0 56px;gap:4%}
+small,.tag{font:bold 12px/1.5 system-ui;letter-spacing:1.6px;color:var(--rust);text-transform:uppercase}
+.tag:before{content:"";display:inline-block;width:26px;height:2px;background:currentColor;vertical-align:middle;margin-right:10px}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.08;margin:15px 0}
+h1{font-size:clamp(46px,5.25vw,74px);letter-spacing:-.048em;font-weight:500}
+em{color:var(--rust)}
+p{color:#655445;margin:12px 0 23px}
+.hero p{max-width:505px;font-size:18px}
+.art{position:relative;isolation:isolate;display:grid;place-items:center;min-height:360px;background:radial-gradient(closest-side,#f4c88488,transparent)}
+.art:before,.art:after{content:"";position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px solid #dbb477;z-index:-1}
+.art:after{width:71%;background:#f7e4bf;border:none}
+.art img{width:66%;display:block;transform:translateY(2%)}
+.art button{position:absolute;right:0;top:5%;background:#fffefa;color:var(--ink);border:1px solid var(--line);box-shadow:0 6px 18px #71391210;border-radius:20px 20px 20px 3px;transform:rotate(3deg)}
+.art button:hover{border-color:var(--rust)}
+.star{position:absolute;color:#b36629;font-size:40px;top:18%;left:10%}
+.star:last-child{top:64%;left:88%;font-size:28px}
+h2{font-size:clamp(32px,3vw,44px);letter-spacing:-1.4px;font-weight:500}
+h3{font-size:23px;letter-spacing:-.5px}
+section{padding:32px 0 50px;border-top:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.card,.panel{display:flex;flex-direction:column;background:#fffef9;padding:22px;border-radius:19px;border:1px solid var(--line);min-width:0}
+.card:hover{border-color:#b07549;text-decoration:none;box-shadow:0 5px 16px #67320a0b}
+.card p{font-size:15px;margin:0 0 20px}
+.icon{display:grid;place-items:center;background:#fae4cf;color:#924115;width:46px;height:46px;border-radius:14px}
+.card:nth-child(4n+2) .icon{background:#e1eadc;color:#425939}
+.card:nth-child(4n+3) .icon{background:#f5eac3;color:#795409}
+.card:nth-child(4n+4) .icon{background:#efdfdb;color:#873b37}
+.card b{margin-top:auto;font-size:14px}
+.row>span:last-child,footer{font-size:14px;color:#685542}
+footer{padding:28px 0}
+main{min-height:78vh}
+.inner{max-width:750px;margin:auto;padding:35px 0 60px}
+.panel{padding:clamp(18px,4vw,40px);margin:22px 0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#39251b;color:#ffedc8;padding:18px;border-radius:12px;font-size:17px}
+input{display:block;width:100%;border-radius:10px;border:1px solid #a38c70;padding:14px;font:16px monospace;margin:14px 0}
+progress{width:100%;height:12px;accent-color:#586e42}
+summary{cursor:pointer;font-weight:600;color:var(--rust)}
+details{margin:18px 0}
+details p{margin:8px 0}
+#feedback{white-space:pre-line;overflow-wrap:anywhere;color:#8b3419}
+#feedback.good{color:#375d2a}
+.steps{display:flex;gap:6px;margin:14px 0;flex-wrap:wrap}
+.steps a{border:1px solid var(--line);border-radius:8px;min-width:34px;text-align:center;padding:5px;text-decoration:none}
+.steps .yes{background:#e1eadc}
+.steps [aria-current]{border:2px solid var(--rust)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #a05118;outline-offset:4px}
+@media(max-width:950px){.grid{grid-template-columns:repeat(2,1fr)}.art{min-height:280px}.actions{gap:10px}}
+@media(max-width:740px){.hero{grid-template-columns:1fr;padding:34px 0 15px;gap:12px}.art{width:min(315px,100%);margin:auto;min-height:230px}.art img{width:58%}.art button{font-size:13px;padding:10px}.hero p{font-size:16px}.brand{font-size:20px}nav{gap:12px}nav .actions{width:100%;justify-content:space-between;font-size:13px}nav .btn{font-size:13px;padding:9px}.row{gap:8px}.hero .btn{font-size:14px;padding:13px}.grid{gap:10px}}
+@media(max-width:530px){.grid{grid-template-columns:1fr}.card{padding:19px}.card h3{margin:12px 0}.card p{margin-bottom:12px}h1{font-size:43px}}
+</style>
+<header><nav class="wrap"><a class="brand" href="#inicio"><img src="img/logo.webp" width="33" height="43" alt="">Capricornio</a>
+<div class="actions"><a href="#rutas">Rutas</a><a href="#biblioteca">Biblioteca</a><a href="#avance" class="btn">Mi progreso</a></div></nav></header>
+<main class="wrap" id="app"><noscript>Activa JavaScript para practicar con Nana.</noscript></main>
+<footer><div class="wrap row"><b>Capricornio · Trabajar, persistir y avanzar.</b><div class="actions"><a href="#proyecto">El proyecto</a><a href="#privacidad">Privacidad</a><a href="https://github.com/tm9880380-code/capricornio-plus">GitHub ↗</a></div></div></footer>
+<script src="js/talleres.js"></script>
+<script src="js/aula.js"></script>
 </html>

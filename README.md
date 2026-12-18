@@ -1,4 +1,31 @@
-# Capricornio Plus
+# Capricornio · Tecnología para todos
+
+[Explorar el aula](https://tm9880380-code.github.io/capricornio-plus/) · [Practicar SQL](https://tm9880380-code.github.io/capricornio-plus/#reto/5/0) · [Conocer el proyecto](https://tm9880380-code.github.io/capricornio-plus/#proyecto)
+
+Creé Capricornio para que una persona con presupuesto limitado pueda encontrar material gratuito, practicar en español y seguir estudiando cuando se quede sin conexión.
+
+**Yésica Chaparro** · Análisis y Desarrollo de Software, SENA
+
+## Prueba el aula
+
+Abre `index.html` o descarga `capricornio-offline.html` y ábrelo en tu navegador. Los retos no requieren una cuenta, instalaciones ni servicios de pago. La biblioteca enlaza a sitios externos que sí requieren internet.
+
+Cada una de las ocho rutas incluye cinco casos guiados y cinco de aplicación. Puedes revisar permisos de Linux, calcular la asistencia de un aula, escribir una consulta SQL o evaluar un clasificador de mensajes. Nana ofrece una pista y explica la respuesta.
+
+## Decisiones técnicas
+
+- HTML, CSS y JavaScript sin dependencias en el navegador. El contenido se separa de la interfaz en `js/talleres.js` y `js/aula.js`.
+- Navegación por fragmentos para compartir un reto directamente en GitHub Pages.
+- Un conjunto de identificadores evita sumar el mismo reto dos veces. El avance se guarda en localStorage, sin sincronizar dispositivos ni copias descargadas.
+- Corrección formativa mediante respuestas de referencia. SQL compara la sintaxis normalizada sin ejecutar consultas. Esta práctica no certifica competencias.
+
+Para regenerar la copia autónoma desde la raíz, ejecuta `python3 generar-offline.py`. Ejecuta `node validar-aula.cjs` para comprobar los 80 casos en ambas versiones con controles y almacenamiento simulados.
+
+## Otras versiones del proyecto
+
+La portada original sigue en `login.html` y el catálogo anterior en `demo.html`. La documentación siguiente describe el prototipo con servidor y sus funciones de cuenta, independientes del aula pública.
+
+## Prototipo con servidor
 
 **Capricornio es una plataforma educativa de conectividad y práctica.** Ayuda a descubrir rutas de aprendizaje, encontrar recursos gratuitos que ya existen en internet, practicar conceptos y conservar el progreso. No pretende reemplazar docentes ni alojar o copiar cursos de terceros.
 
@@ -83,3 +110,4 @@ No se garantiza que un proveedor externo mantenga un plan gratuito permanente. P
 
 ## Licencia
 El código propio de Capricornio Plus se distribuye bajo MIT. Los componentes adaptativos y materiales de terceros conservan sus licencias y avisos. Los recursos enlazados pertenecen a sus autores y plataformas; consulta sus condiciones antes de reutilizarlos.
+
