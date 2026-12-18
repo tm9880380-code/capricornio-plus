@@ -1,6 +1,6 @@
 # Capricornio · Tecnología para todos
 
-[Explorar el aula](https://tm9880380-code.github.io/capricornio-plus/) · [Practicar SQL](https://tm9880380-code.github.io/capricornio-plus/#reto/5/0) · [Conocer el proyecto](https://tm9880380-code.github.io/capricornio-plus/#proyecto)
+[Descargar el aula sin conexión](https://github.com/tm9880380-code/capricornio-plus/raw/refs/heads/main/capricornio-offline.html) · [Explorar los retos](js/talleres.js) · [Ver la lógica de evaluación](js/aula.js)
 
 Creé Capricornio para que una persona con presupuesto limitado pueda encontrar material gratuito, practicar en español y seguir estudiando cuando se quede sin conexión.
 
