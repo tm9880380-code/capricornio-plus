@@ -8,8 +8,8 @@ const mdn='https://developer.mozilla.org/es/docs/', py='https://docs.python.org/
 // Tema, punto de atención, lectura, video y ejemplo local.
 const cursos=[
 [
-['¿Qué protege la ciberseguridad?','Busca qué significa proteger la información. Piensa en las notas de una clase. ¿Quién debería verlas y quién podría cambiarlas?',cf+'security/what-is-cyber-security/','TM-OT1U3P0k','Las notas deben ser privadas, mantenerse correctas y estar disponibles cuando se necesiten. A esto se le llama confidencialidad, integridad y disponibilidad.'],
-['¿Qué es Linux?','Lee el inicio de la página sobre Debian. Identifica qué hace un sistema operativo y cómo se relacionan Debian y Linux.','https://www.debian.org/intro/about.es.html','__y5MBJKrEY','El sistema operativo gestiona programas, archivos y usuarios. Ubuntu y Debian son distribuciones que usan el núcleo Linux. Aquí basta con leer ejemplos. No necesitas instalar nada.'],
+['¿Qué protege la ciberseguridad?','Busca qué significa proteger la información. Piensa en las notas de una clase. ¿Quién debería verlas y quién podría cambiarlas?',cf+'security/what-is-cyber-security/','TM-OT1U3P0k','Las notas deben ser privadas, mantenerse correctas y estar disponibles cuando se necesiten. La confidencialidad protege quién puede verlas. La integridad evita cambios indebidos. La disponibilidad permite consultarlas a tiempo.'],
+['¿Qué es Linux?','Lee el inicio de la página sobre Debian. Identifica qué hace un sistema operativo y cómo se relacionan Debian y Linux.','https://www.debian.org/intro/about.es.html','__y5MBJKrEY','El sistema operativo gestiona programas, archivos y usuarios. Un navegador es una aplicación y un documento guardado es un archivo. Ubuntu y Debian son distribuciones que usan el núcleo Linux. Aquí basta con leer ejemplos. No necesitas instalar nada.'],
 ['Personas, grupos y archivos','Busca la diferencia entre un usuario y un grupo. Imagina una carpeta para docentes y otra para estudiantes.',ms+'windows/security/identity-protection/access-control/access-control','dGKj6_6WzDk','Un archivo guarda información. Una carpeta organiza archivos. Ana es una usuaria y Docentes es un grupo. Se puede permitir que Ana edite un archivo y que el grupo solo lo lea.'],
 ['Cómo leer los permisos de un archivo','En la sección sobre permisos, identifica los tres bloques. Aprende primero a leerlos, sin ejecutar comandos.',linux,'ac9RIrRn5uU','En «- | rw- | r-x | ---», el primer signo indica el tipo de archivo. Luego vienen dueño, grupo y otros. r permite leer, w escribir y x ejecutar. Un guion indica que falta ese permiso. El grupo tiene r-x.'],
 ['De letras a números','Busca la representación octal. Trabaja con un bloque de tres signos a la vez.',linux,'JryvrTazILQ','Leer vale 4, escribir vale 2 y ejecutar vale 1. La suma de r-x es 4 + 1 = 5. Ningún permiso vale 0.'],
@@ -90,6 +90,7 @@ function empezar(i,n,resultado){
 function destino(i){
  const r=rutas[i];
  if(!r)return '#nivel/'+i;
+ if(r.fase==='practica')return urlPractica(i,r.paso);
  if(r.fase==='clase')return '#clase/'+i;
  return count(i)===10?'#mapa/'+i:link(i);
 }
@@ -117,19 +118,23 @@ function prueba(i,n,puntos){
 function mapa(i){
  const r=rutas[i];
  app.innerHTML=`<div class="inner">${titulo(i)}<h2>Temario de ${talleres[i][0].toLowerCase()}</h2>
- <p>${r?.leidas.length||0} de ${cursos[i].length} lecciones marcadas como estudiadas · ${count(i)} de 10 retos resueltos</p>
- <div class="choices">${cursos[i].map(([t],j)=>`<button class="soft" id="leccion${j}">${r?.leidas.includes(j)?'✓ ':''}${j+1}. ${t}</button>`).join('')}</div>
- <p><a href="#nivel/${i}">Volver a elegir mi nivel</a></p>${r?.fase==='retos'||r?.final?'<a class="btn" href="'+link(i)+'">Ir a los ejercicios →</a>':''}</div>`;
+ <p>${completadas(i)} de ${cursos[i].length} prácticas completas · ${count(i)} de 10 retos finales resueltos</p>
+ <div class="choices">${cursos[i].map(([t],j)=>`<div class="row modulo">
+ <div class="nombre"><strong>${j+1}. ${t}</strong><span>${r?.leidas.includes(j)?'Lectura marcada · ':''}${cantidad(i,j)} de 4 ejercicios</span></div>
+ <div class="actions"><button class="soft" id="leccion${j}">Estudiar</button><a class="btn" href="${urlPractica(i,j)}">${cantidad(i,j)===4?'Repetir':cantidad(i,j)?'Continuar':'Practicar'} →</a></div></div>`).join('')}</div>
+ <p><a href="#nivel/${i}">Volver a elegir mi nivel</a></p>${r?.final?'<a class="btn" href="'+link(i)+'">Retos finales →</a>':''}</div>`;
  cursos[i].forEach((_,j)=>app.querySelector('#leccion'+j).onclick=()=>empezar(i,j,'Lección elegida en el temario.'));
 }
 function clase(i){
  const r=rutas[i],lista=cursos[i];
  if(!r||!lista[r.paso])return nivel(i);
+ if(r.fase!=='clase'){r.fase='clase';guardar();}
  const j=r.paso,[tema,objetivo,url,video,ejemplo]=lista[j],fin=j===lista.length-1;
  const fuente=new URL(url).hostname.replace(/^www\./,'');
  app.innerHTML=`<div class="inner">${titulo(i)}
  <div class="panel"><div class="row"><small>Lección ${j+1} de ${lista.length}</small><a href="#mapa/${i}">Ver temario</a></div>
- <progress aria-label="Lecciones estudiadas" max="${lista.length}" value="${r.leidas.length}"></progress>
+ <progress aria-label="Prácticas completas" max="${lista.length}" value="${completadas(i)}"></progress>
+ <div class="row"><strong>Práctica de la lección · ${cantidad(i,j)} de 4</strong><a href="${urlPractica(i,j)}">${cantidad(i,j)===4?'Repetir':'Practicar ahora'} →</a></div>
  ${r.resultado&&j===r.inicio?'<p>'+r.resultado+'</p>':''}
  <h2>${tema}</h2><p>${objetivo}</p>
  <div class="guide"><img src="img/gato.webp" alt="" width="60"><div><strong>Nana te explica</strong><br>${ejemplo}</div></div>
@@ -137,13 +142,14 @@ function clase(i){
  <div class="choices"><a class="btn soft" href="${url}" target="_blank" rel="noopener noreferrer">Leer en ${fuente} ↗</a>
  ${video?'<a class="btn soft" href="https://www.youtube.com/watch?v='+video+'" target="_blank" rel="noopener noreferrer">Ver tutorial en YouTube ↗</a>':''}</div>
  <p>Se abre otra pestaña. Regresa aquí para continuar. Si tienes pocos datos, puedes estudiar con el ejemplo de Nana.</p>
- <div class="actions"><button id="seguir">${fin?'Terminé · Ir a practicar →':'Ya estudié · Siguiente lección →'}</button>
+ <div class="actions"><button id="seguir">${cantidad(i,j)===4?(fin?'Ir a retos finales →':'Siguiente lección →'):'Ya estudié · Practicar esta lección →'}</button>
  ${j?'<button class="soft" id="anterior">← Anterior</button>':''}</div>
  </div><a href="#nivel/${i}">Cambiar mi punto de partida</a><p>${note()}</p></div>`;
  const mover=n=>{r.paso=n;r.fase='clase';guardar();clase(i);window.scrollTo(0,0);app.focus({preventScroll:true});};
  if(j)app.querySelector('#anterior').onclick=()=>mover(j-1);
  app.querySelector('#seguir').onclick=()=>{
   if(!r.leidas.includes(j))r.leidas.push(j);
+  if(cantidad(i,j)<4){r.fase='practica';guardar();location.hash=urlPractica(i,j);return;}
   if(!fin)return mover(j+1);
   r.fase='retos';r.final=true;guardar();location.hash=link(i);
  };

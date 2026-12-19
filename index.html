@@ -73,12 +73,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 @media(max-width:740px){.hero{grid-template-columns:1fr;padding:34px 0 15px;gap:12px}.art{width:min(315px,100%);margin:auto;min-height:230px}.art img{width:58%}.art button{font-size:13px;padding:10px}.hero p{font-size:16px}.brand{font-size:20px}nav{gap:12px}nav .actions{width:100%;justify-content:space-between;font-size:13px}nav .btn{font-size:13px;padding:9px}.row{gap:8px}.hero .btn{font-size:14px;padding:13px}.grid{gap:10px}}
 @media(max-width:530px){.grid{grid-template-columns:1fr}.card{padding:19px}.card h3{margin:12px 0}.card p{margin-bottom:12px}h1{font-size:43px}}
 .choices{display:grid;gap:12px}.choices>*{text-align:left;justify-content:flex-start;overflow-wrap:anywhere}.guide{display:flex;align-items:flex-start;gap:15px;background:#faf0dc;padding:18px;border-radius:14px;margin-bottom:12px}.guide img{flex:none}.panel progress{margin:14px 0}.panel a{overflow-wrap:anywhere}#feedback:not(:empty){padding:16px;border-radius:10px;background:#faeadb}#feedback.good{background:#eaf0df}@media(max-width:480px){.guide{display:block}.guide img{width:45px}.panel{padding:16px}}
+
+[hidden]{display:none!important}
+.serie h3{margin:22px 0;line-height:1.32;overflow-wrap:anywhere}
+.serie .opcion{justify-content:flex-start;gap:12px;text-align:left;line-height:1.45;white-space:pre-wrap}
+.opcion span{display:grid;place-items:center;flex:none;width:29px;height:29px;background:#f6ead5;border-radius:50%;color:var(--ink);font-size:13px}
+.opcion.fallo{background:#fff0e8;border-color:#b66341;color:var(--ink)}
+.opcion.acierto{background:#eff5e6;border-color:#5a7747;color:#274220}
+button:disabled{cursor:default}
+.puntos{display:flex;gap:7px;margin:10px 0 16px}
+.puntos span{flex:1;background:#ebdfca;height:7px;border-radius:12px}
+.puntos .actual{background:#b96b39}
+.puntos .hecho{background:#587547}
+.finalPractica{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.texto{border:0;background:none;color:var(--rust);text-decoration:underline;padding:12px}
+.modulo{border:1px solid var(--line);padding:15px;border-radius:14px;background:#fffef9}
+.modulo .nombre{flex:1 1 240px}
+.modulo .nombre span{display:block;font-size:14px;font-weight:400;color:#705943;margin-top:4px}
+.modulo .actions{gap:9px}
+.modulo button,.modulo .btn{padding:10px 14px;font-size:14px}
+.modulo button{min-height:42px}
+.serie h3:focus{outline:none}
+@media(max-width:540px){.serie .opcion{padding:10px}.modulo .actions{width:100%}.modulo .actions>*{flex:1}.serie h2{font-size:29px}}
 </style>
 <header><nav class="wrap"><a class="brand" href="#inicio"><img src="img/logo.webp" width="33" height="43" alt="">Capricornio</a>
 <div class="actions"><a href="#rutas">Rutas</a><a href="#biblioteca">Biblioteca</a><a href="#avance" class="btn">Mi progreso</a></div></nav></header>
 <main class="wrap" id="app"><noscript>Activa JavaScript para practicar con Nana.</noscript></main>
 <footer><div class="wrap row"><b>Capricornio · Trabajar, persistir y avanzar.</b><div class="actions"><a href="#proyecto">El proyecto</a><a href="#privacidad">Privacidad</a><a href="https://github.com/tm9880380-code/capricornio-plus">GitHub ↗</a></div></div></footer>
-<script src="js/talleres.js"></script>
-<script src="js/lecciones.js"></script>
-<script src="js/aula.js"></script>
+<script src="js/talleres.js?v=3"></script>
+<script src="js/lecciones.js?v=3"></script>
+<script src="js/practicas.js?v=3"></script>
+<script src="js/aula.js?v=3"></script>
 </html>

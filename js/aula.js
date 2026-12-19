@@ -13,16 +13,16 @@ const note = () => saved ? 'El avance se guarda en este navegador.' : 'No se pud
 function cards(library=false){
  return '<div class="grid">'+talleres.map(([name,goal,topic,url,source,path],i)=>
  `<a class="card" href="${library?'#mapa/'+i:destino(i)}">
- <div class="row"><span class="icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg></span><span>${library?cursos[i].length+' lecciones':(rutas[i]?.leidas.length||0)+' / '+cursos[i].length+' lecciones'}</span></div>
- <h3>${name}</h3><p>${library?cursos[i][0][0]:goal}</p><b>${library?'Ver lecciones →':rutas[i]?'Continuar · '+count(i)+'/10 retos →':'Elegir mi nivel →'}</b></a>`).join('')+'</div>';
+ <div class="row"><span class="icon"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg></span><span>${library?cursos[i].length+' lecciones':completadas(i)+' / '+cursos[i].length+' prácticas'}</span></div>
+ <h3>${name}</h3><p>${library?cursos[i][0][0]:goal}</p><b>${library?'Ver lecciones →':rutas[i]?'Continuar · '+sumaRuta(i)+'/'+(4*cursos[i].length)+' ejercicios →':'Elegir mi nivel →'}</b></a>`).join('')+'</div>';
 }
 function home(){
  return `<div class="hero"><div><span class="tag">Educación gratuita en español</span>
  <h1>Aprende tecnología<br><em>a tu ritmo.</em></h1>
- <p>Cuéntale a Nana qué sabes. Sigue lecturas y videos gratuitos en español, a tu ritmo. Después, practica lo aprendido.</p>
+ <p>Cuéntale a Nana qué sabes. Sigue lecturas y videos gratuitos en español, a tu ritmo. Practica con cuatro ejercicios en cada lección.</p>
  <div class="actions"><a class="btn" href="#rutas">Explorar rutas →</a><a class="btn soft" href="${Object.keys(rutas).length?'#avance':'#nivel/0'}">${Object.keys(rutas).length?'Continuar':'Empezar desde cero'}</a></div></div>
  <div class="art"><span class="star">✦</span><img src="img/gato.webp" alt="Nana, la gata naranja de Capricornio"><button id="nana">¡Hola! Soy Nana ✧</button><span class="star">✦</span></div></div>
- <section id="rutas"><div class="row"><h2>¿Qué quieres aprender?</h2><span>8 rutas · 43 lecciones · 80 retos</span></div>${cards()}</section>
+ <section id="rutas"><div class="row"><h2>¿Qué quieres aprender?</h2><span>8 rutas · 43 lecciones · 172 ejercicios · 80 retos finales</span></div>${cards()}</section>
  <section><h2>Estudia con pocos datos</h2><p>Los retos funcionan sin videos ni instalaciones. Guarda una copia para practicar cuando no tengas internet. Los enlaces de la biblioteca sí requieren conexión.</p>
  <a class="btn soft" href="capricornio-offline.html" download>Descargar para estudiar sin conexión ↓</a></section>`;
 }
@@ -46,7 +46,7 @@ function practice(i,j){
  const id=i+'-'+j;
  app.innerHTML=`<div class="inner"><div class="row">${back}<span>${name}</span></div>
  <div class="steps">${ids(i).map((k,n)=>`<a href="#reto/${i}/${n}" aria-label="Reto ${n+1}${done.has(k)?' resuelto':''}" ${n===j?'aria-current="step"':''} class="${done.has(k)?'yes':''}">${n+1}</a>`).join('')}</div>
- <p><a href="#mapa/${i}">Repasar las lecciones</a></p><form class="panel" novalidate><small>${j<5?'Práctica guiada':'Aplicación'} · Reto ${j+1} de 10 ${done.has(id)?'· Resuelto':''}</small>
+ <p><a href="#mapa/${i}">Repasar las lecciones</a></p><form class="panel" novalidate><small>${j<5?'Repaso guiado':'Aplicación'} · Reto final ${j+1} de 10 ${done.has(id)?'· Resuelto':''}</small>
  <h2>${title}</h2><pre></pre><label for="answer">${question}</label>
  <input id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe tu respuesta" required maxlength="300">
  ${i===5?'<span>Práctica de sintaxis según el modelo. Otras consultas equivalentes pueden diferir.</span>':''}
@@ -91,7 +91,7 @@ function practice(i,j){
   app.querySelector('[aria-current]').classList.add('yes');
   const next=ids(i).findIndex((k,n)=>n>j&&!done.has(k));
   const end=count(i)===10;
-  app.querySelector('#next').innerHTML=`<a class="btn" href="${end?'#avance':next<0?link(i):'#reto/'+i+'/'+next}">${end?'Ruta completa · Ver progreso':'Siguiente reto'} →</a>`;
+  app.querySelector('#next').innerHTML=`<a class="btn" href="${end?'#avance':next<0?link(i):'#reto/'+i+'/'+next}">${end?'Retos finales completos · Ver progreso':'Siguiente reto'} →</a>`;
   app.querySelector('#next a').focus();
  };
 }
@@ -99,14 +99,15 @@ function render(){
  const [page,a,b]=location.hash.slice(1).split('/');
  const inner=content=>app.innerHTML='<div class="inner">'+content+'</div>';
  if(['nivel','clase','mapa'].includes(page)&&/^[0-7]$/.test(a))({nivel,clase,mapa})[page](+a);
+ else if(page==='practica'&&/^[0-7]$/.test(a)&&/^[0-7]$/.test(b)&&practicas[a][b])practicar(+a,+b);
  else if(page==='reto'&&/^[0-7]$/.test(a)&&/^[0-9]$/.test(b)) {if(rutas[a]?.final)practice(+a,+b);else if(rutas[a])clase(+a);else nivel(+a);}
  else if(page==='biblioteca') app.innerHTML='<div class="inner"><small>Biblioteca abierta</small><h2>Consulta las fuentes</h2><p>Elige un tema y abre una lección para ver su lectura y los videos disponibles.</p></div>'+cards(true);
- else if(page==='avance') app.innerHTML=`<div class="inner"><small>Mi progreso</small><h2>${total()} de 80 retos resueltos</h2><progress aria-label="Progreso total" max="80" value="${total()}"></progress><p>Has marcado ${Object.values(rutas).reduce((sum,r)=>sum+r.leidas.length,0)} de 43 lecciones como estudiadas. Cada reto correcto cuenta una sola vez. ${note()}</p>${back}</div>${cards()}`;
+ else if(page==='avance') app.innerHTML=`<div class="inner"><small>Mi progreso</small><h2>${sumaPracticas()} de 172 ejercicios</h2><progress aria-label="Ejercicios resueltos" max="172" value="${sumaPracticas()}"></progress><p>${todasCompletadas()} de 43 prácticas completas. Cada práctica requiere cuatro aciertos.</p><h3>${total()} de 80 retos finales</h3><progress aria-label="Retos finales" max="80" value="${total()}"></progress><p>Has marcado ${Object.values(rutas).reduce((sum,r)=>sum+r.leidas.length,0)} de 43 lecciones como estudiadas. Cada acierto cuenta una sola vez. ${note()}</p>${back}</div>${cards()}`;
  else if(page==='privacidad'){
-  inner(`<h2>Tu privacidad</h2><p>Esta aula pública guarda tu punto de partida, el resultado de orientación, las lecciones y los retos resueltos en tu navegador. No pide correo ni contraseña. En un equipo compartido otras personas pueden ver tu avance. Si borras los datos del navegador, perderás el historial local. Cada copia descargada puede tener un historial independiente.</p><p>GitHub Pages sirve la página. Los sitios de la biblioteca aplican sus propias políticas al abrirlos.</p><button id="clear">Borrar avance de esta aula</button>`);
-  app.querySelector('#clear').onclick=()=>{if(confirm('¿Borrar las lecciones y los retos resueltos en este navegador?')){try{localStorage.removeItem(key);localStorage.removeItem(rutaKey);}catch{saved=false;}rutas={};done.clear();location.hash='avance';}};
+  inner(`<h2>Tu privacidad</h2><p>Esta aula pública guarda tu punto de partida, el resultado de orientación, las lecciones, los ejercicios y los retos resueltos en tu navegador. No pide correo ni contraseña. En un equipo compartido otras personas pueden ver tu avance. Si borras los datos del navegador, perderás el historial local. Cada copia descargada puede tener un historial independiente.</p><p>Los sitios de la biblioteca aplican sus propias políticas al abrirlos.</p><button id="clear">Borrar avance de esta aula</button>`);
+  app.querySelector('#clear').onclick=()=>{if(confirm('¿Borrar las lecciones, los ejercicios y los retos resueltos en este navegador?')){try{localStorage.removeItem(key);localStorage.removeItem(rutaKey);}catch{saved=false;}rutas={};done.clear();location.hash='avance';}};
  }
- else if(page==='proyecto') inner(`<small>Proyecto educativo · SENA</small><h2>Que el costo no decida quién aprende.</h2><p>Soy Yésica Chaparro, estudiante de Análisis y Desarrollo de Software. Creé Capricornio para conectar a quienes tienen poco presupuesto o conexión limitada con recursos gratuitos y un espacio donde practicar en español.</p><p>Primero eliges tu nivel y estudias con lecturas y videos. Después resuelves cinco casos guiados y aplicas lo aprendido en otros cinco. Puedes consultar las pistas, volver a intentar y revisar por qué funciona cada solución.</p><div class="actions">${back}<a href="https://github.com/tm9880380-code/capricornio-plus">Ver código en GitHub ↗</a></div>`);
+ else if(page==='proyecto') inner(`<small>Proyecto educativo · SENA</small><h2>Que el costo no decida quién aprende.</h2><p>Soy Yésica Chaparro, estudiante de Análisis y Desarrollo de Software. Creé Capricornio para conectar a quienes tienen poco presupuesto o conexión limitada con recursos gratuitos y un espacio donde practicar en español.</p><p>Primero eliges tu nivel y estudias con lecturas y videos. Cada lección incluye cuatro ejercicios con corrección inmediata. Cada ruta termina con diez retos de repaso. Puedes consultar las pistas, volver a intentar y revisar por qué funciona cada solución.</p><div class="actions">${back}<a href="https://github.com/tm9880380-code/capricornio-plus">Ver código en GitHub ↗</a></div>`);
  else{
   app.innerHTML=home();
   app.querySelector('#nana').onclick=()=>location.hash='nivel/0';
